@@ -1,6 +1,6 @@
 # Viper
 
-Viper is a personal portfolio site built with React and Vite. Pages are plain, unstyled HTML written in Markdown.
+Viper is a personal portfolio site built with React and Vite. Pages are plain HTML written in Markdown, set in the Geist font.
 
 ## Run it
 
@@ -20,6 +20,10 @@ The footer shows `Build: <hash>`, the first 7 characters of the commit the site 
 1. Write the page copy in a new file in `src/content/`, such as `contact.md`.
 2. Import it in `src/App.tsx` with `import contact from './content/contact.md?raw'`.
 3. Add a `Route` that renders it with `MarkdocPage`, and add a link to the nav.
+
+## Styles
+
+`src/styles/index.css` is the single stylesheet entry. It loads the Geist font from the `geist` package, then `tokens.css` for design tokens and `base.css` for site-wide defaults.
 
 ## Release
 
