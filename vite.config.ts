@@ -1,4 +1,6 @@
 import { execSync } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
+import { join, posix, resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 
@@ -34,9 +36,32 @@ function preloadFont(): Plugin {
   }
 }
 
+// Serve the prerendered pages in `npm run preview` the way Vercel does.
+function servePrerendered(): Plugin {
+  return {
+    name: 'serve-prerendered',
+    configurePreviewServer(server) {
+      const dist = resolve(server.config.root, server.config.build.outDir)
+      server.middlewares.use((req, res, next) => {
+        const path = new URL(req.url ?? '/', 'http://localhost').pathname
+        const page = join(dist, path, 'index.html')
+        if (existsSync(page)) {
+          req.url = posix.join(path, 'index.html')
+        } else if (!existsSync(join(dist, path))) {
+          res.statusCode = 404
+          res.setHeader('Content-Type', 'text/html')
+          res.end(readFileSync(join(dist, '404.html')))
+          return
+        }
+        next()
+      })
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ command }) => ({
-  plugins: [react(), preloadFont()],
+  plugins: [react(), preloadFont(), servePrerendered()],
   define: {
     __BUILD_HASH__: JSON.stringify(command === 'build' ? getCommitHash() : 'dev'),
   },
