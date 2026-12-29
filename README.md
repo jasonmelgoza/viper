@@ -15,8 +15,6 @@ npm run dev
 
 ## Add a page
 
-Once the Markdoc pages and routes are in place:
-
 1. Write the page copy in a new file in `src/content/`, such as `contact.md`.
 2. Import it in `src/App.tsx` with `import contact from './content/contact.md?raw'`.
 3. Add a `Route` that renders it with `MarkdocPage`, and add a link to the nav.
