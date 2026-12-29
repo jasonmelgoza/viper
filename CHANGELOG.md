@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.2.0](https://github.com/jasonmelgoza/viper/compare/v0.1.0...v0.2.0) (2026-12-29)
+
+
+### Features
+
+* prerender pages to HTML ([#11](https://github.com/jasonmelgoza/viper/issues/11)) ([f28b05b](https://github.com/jasonmelgoza/viper/commit/f28b05b3e52eeccc1e3d53c175383e4fa9170404))
+* show build commit hash in footer ([#6](https://github.com/jasonmelgoza/viper/issues/6)) ([51d1b0d](https://github.com/jasonmelgoza/viper/commit/51d1b0dce770133f016f0bd834454052f191dedf))
+* use Geist as the base font ([#8](https://github.com/jasonmelgoza/viper/issues/8)) ([736beac](https://github.com/jasonmelgoza/viper/commit/736beacf3dd3538f9fb79bd7f29a7f4e95796d3b))
+
+
+### Performance Improvements
+
+* cache assets and preload Geist font ([#9](https://github.com/jasonmelgoza/viper/issues/9)) ([20804a7](https://github.com/jasonmelgoza/viper/commit/20804a7373e5c51cd6bb1fc4e411a5f4faf02855))
+
 ## 0.1.0 (2026-12-29)
 
 
