@@ -11,19 +11,19 @@ npm install
 npm run dev
 ```
 
-`npm run build` type-checks and builds the site into `dist/`.
+`npm run build` type-checks and builds the site into `dist/`. It prerenders each page to its own HTML file, such as `dist/work/index.html`, and writes `dist/404.html` for unknown URLs.
 
 The footer shows `Build: <hash>`, the first 7 characters of the commit the site was built from. The build reads `VERCEL_GIT_COMMIT_SHA` on Vercel and otherwise asks Git. `npm run dev` shows `Build: dev`.
 
 ## Add a page
 
 1. Write the page copy in a new file in `src/content/`, such as `contact.md`.
-2. Import it in `src/App.tsx` with `import contact from './content/contact.md?raw'`.
-3. Add a `Route` that renders it with `MarkdocPage`, and add a link to the nav.
+2. Import it in `src/pages.ts` with `import contact from './content/contact.md?raw'`.
+3. Add an entry to `pages` with its path, nav label, tab title and content. The route, the nav link and the prerendered HTML all come from that entry.
 
 ## Styles
 
-`src/styles/index.css` is the single stylesheet entry. It loads the Geist font from the `geist` package, then `tokens.css` for design tokens and `base.css` for site-wide defaults.
+`src/styles/index.css` is the single stylesheet entry. It loads the Geist font from the `geist` package, then `fonts.css` for fallback fonts sized to match Geist, `tokens.css` for design tokens and `base.css` for site-wide defaults.
 
 ## Release
 
