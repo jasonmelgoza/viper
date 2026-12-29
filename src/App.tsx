@@ -1,5 +1,8 @@
+import home from './content/home.md?raw'
+import { MarkdocPage } from './markdoc'
+
 function App() {
-  return <h1>hello world</h1>
+  return <MarkdocPage title="Viper" source={home} />
 }
 
 export default App
