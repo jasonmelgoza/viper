@@ -5,6 +5,8 @@ import notFound from './content/not-found.md?raw'
 import work from './content/work.md?raw'
 import { MarkdocPage } from './markdoc'
 
+declare const __BUILD_HASH__: string
+
 function App() {
   return (
     <>
@@ -25,6 +27,9 @@ function App() {
           <Route path="*" element={<MarkdocPage title="Not found | Viper" source={notFound} />} />
         </Routes>
       </main>
+      <footer>
+        <p>{`Build: ${__BUILD_HASH__}`}</p>
+      </footer>
     </>
   )
 }

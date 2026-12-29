@@ -13,6 +13,8 @@ npm run dev
 
 `npm run build` type-checks and builds the site into `dist/`.
 
+The footer shows `Build: <hash>`, the first 7 characters of the commit the site was built from. The build reads `VERCEL_GIT_COMMIT_SHA` on Vercel and otherwise asks Git. `npm run dev` shows `Build: dev`.
+
 ## Add a page
 
 1. Write the page copy in a new file in `src/content/`, such as `contact.md`.
