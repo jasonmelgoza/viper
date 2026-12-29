@@ -19,7 +19,7 @@ function App() {
       <main>
         <Routes>
           {pages.map((page) => (
-            <Route key={page.path} path={page.path} element={<MarkdocPage title={page.title} source={page.source} />} />
+            <Route key={page.path} path={page.path} caseSensitive element={<MarkdocPage title={page.title} source={page.source} />} />
           ))}
           <Route path="*" element={<MarkdocPage title={notFoundPage.title} source={notFoundPage.source} />} />
         </Routes>
