@@ -23,7 +23,7 @@ The footer shows `Build: <hash>`, the first 7 characters of the commit the site 
 
 ## Styles
 
-`src/styles/index.css` is the single stylesheet entry. It loads the Geist font from the `geist` package, then `fonts.css` for fallback fonts sized to match Geist, `tokens.css` for design tokens, `base.css` for site-wide defaults and `layout.css` for the page layout of the header, main content and footer.
+`src/styles/index.css` is the single stylesheet entry. It loads the Geist font from the `geist` package, then `fonts.css` for fallback fonts sized to match Geist, `tokens.css` for design tokens, `reset.css` for the `@layer reset` defaults, `base.css` for site-wide defaults and `layout.css` for the page layout of the header, main content and footer.
 
 To inspect the layout, add the `data-debug-layout` attribute to the `<html>` element. You can toggle it from the browser console with `document.documentElement.toggleAttribute('data-debug-layout')`. The outlines do not change the size or position of any element.
 
