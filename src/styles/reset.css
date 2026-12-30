@@ -1,0 +1,47 @@
+/* UA spacing and chrome that Viper's layout already replaces.
+   Import before base.css. Unlayered rules in base.css and layout.css still win. */
+@layer reset {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  :is(h1, h2, h3, h4, h5, h6, p, blockquote, pre, ul, ol, figure, hr) {
+    margin: 0;
+  }
+
+  :is(h1, h2, h3, h4, h5, h6, p) {
+    overflow-wrap: break-word;
+  }
+
+  :is(ul, ol) {
+    padding: 0;
+  }
+
+  :is(img, video) {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  iframe {
+    border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

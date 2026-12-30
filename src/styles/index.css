@@ -1,5 +1,6 @@
 @import 'geist/css/sans.css';
 @import './fonts.css';
 @import './tokens.css';
+@import './reset.css';
 @import './base.css';
 @import './layout.css';
