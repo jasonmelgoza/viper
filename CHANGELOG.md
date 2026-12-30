@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.0](https://github.com/jasonmelgoza/viper/compare/v0.2.0...v0.3.0) (2026-12-30)
+
+
+### Features
+
+* add foundational page layout ([#12](https://github.com/jasonmelgoza/viper/issues/12)) ([93a133f](https://github.com/jasonmelgoza/viper/commit/93a133f10325b015478f537edc10ba337893be28))
+* add reset stylesheet ([20fe42d](https://github.com/jasonmelgoza/viper/commit/20fe42d07dfbb5e9ce6b6efbde965100e8bb5aee))
+
 ## [0.2.0](https://github.com/jasonmelgoza/viper/compare/v0.1.0...v0.2.0) (2026-12-29)
 
 
