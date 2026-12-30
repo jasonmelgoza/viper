@@ -1,0 +1,211 @@
+/* Page shell */
+body {
+  margin: 0;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100svh;
+}
+
+/* Header and footer span the viewport and line their content up with the page column. */
+#root > header,
+#root > footer {
+  padding-inline: max(var(--page-gutter), (100% - var(--page-width)) / 2);
+}
+
+#root > header {
+  box-sizing: border-box;
+  min-block-size: var(--header-height);
+  padding-block: var(--header-offset);
+}
+
+#root > header ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem var(--paragraph-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#root > footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--paragraph-gap);
+  padding-block: var(--footer-padding);
+}
+
+#root > footer > * {
+  max-inline-size: calc(var(--body-ratio) * 100%);
+  margin: 0;
+}
+
+/* Main content */
+main {
+  flex: 1 0 auto;
+}
+
+main > article {
+  display: flow-root;
+  padding-block: var(--section-padding);
+}
+
+/* Text sits in the page column, left-aligned within it. */
+main > article > :not(article),
+main > article > article > * {
+  --column-width: min(100% - 2 * var(--page-gutter), var(--page-width));
+  --column-inset: calc((100% - var(--column-width)) / 2);
+  margin-block: 0;
+  margin-inline-start: var(--column-inset);
+  margin-inline-end: calc(var(--column-inset) + var(--column-width) * (1 - var(--body-ratio)));
+}
+
+main pre {
+  overflow-x: auto;
+}
+
+/* Vertical rhythm */
+main > article > * + *,
+main > article > article > * + * {
+  margin-block-start: var(--paragraph-gap);
+}
+
+main > article > :is(figure, section[data-layout='band']) + *,
+main > article > * + :is(figure, section[data-layout='band']),
+main > article > article > figure + *,
+main > article > article > * + figure {
+  margin-block-start: var(--section-padding);
+}
+
+/* Figures and media */
+figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--caption-gap);
+  margin: 0;
+}
+
+main > article > figure,
+main > article > article > figure,
+main > article > section[data-layout='band'] {
+  margin-inline: max(0px, (100% - var(--band-width)) / 2);
+}
+
+main > article > figure:is([data-layout='wide'], [data-layout='feature']),
+main > article > article > figure:is([data-layout='wide'], [data-layout='feature']) {
+  margin-inline: max(0px, (100% - var(--wide-width)) / 2);
+}
+
+main img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+figure :is(img, video) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+figure > :is(img, video, iframe),
+figure > picture > img {
+  display: block;
+  inline-size: 100%;
+}
+
+figure > iframe {
+  aspect-ratio: 16 / 10;
+  border: 0;
+}
+
+figcaption {
+  padding-inline: var(--page-gutter);
+  text-align: center;
+}
+
+/* Media grids */
+figure > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--media-gap);
+}
+
+figure > div > :is(img, video) {
+  inline-size: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+/* Band: a wide panel whose content lines up with the page column. */
+section[data-layout='band'] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2rem;
+  box-sizing: border-box;
+  min-block-size: 22.5rem;
+  padding-block: var(--section-padding);
+  padding-inline: calc(
+    max(var(--page-gutter), (100% - var(--page-width)) / 2) - max(0px, (100% - var(--band-width)) / 2)
+  );
+}
+
+section[data-layout='band'] > * {
+  margin: 0;
+}
+
+@media (min-width: 600px) {
+  section[data-layout='band'] {
+    min-block-size: 31.25rem;
+  }
+}
+
+@media (min-width: 960px) {
+  figure > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  figure[data-layout='feature'] > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+
+  figure[data-layout='feature'] > div > :first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  figure[data-layout='feature'] > div > :is(img, video):not(:first-child) {
+    aspect-ratio: auto;
+    contain: size;
+    block-size: 100%;
+  }
+
+  section[data-layout='band'] {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    align-content: center;
+    gap: 2rem var(--section-padding);
+  }
+}
+
+/* Debug outlines. Add data-debug-layout to <html> or any container. */
+[data-debug-layout] :is(header, main, footer):not(:focus-visible) {
+  outline: 2px solid #e5484d;
+  outline-offset: -2px;
+}
+
+[data-debug-layout] :is(article, section, figure):not(:focus-visible) {
+  outline: 1px solid #325eaf;
+  outline-offset: -1px;
+}
+
+[data-debug-layout] :is(nav, header ul, figure > div, figure > div > *, figcaption, main :is(h1, h2, h3, p, ul, ol, blockquote, pre), footer > *):not(:focus-visible) {
+  outline: 1px dashed #b8860b;
+  outline-offset: -1px;
+}
