@@ -1,3 +1,25 @@
 :root {
   --font-sans: 'Geist', 'Geist Fallback', 'Geist Fallback Android', system-ui, sans-serif;
+
+  /* Layout widths */
+  --page-width: 43.25rem;
+  --page-gutter: 1rem;
+  --band-width: 75rem;
+  --wide-width: 100rem;
+  --body-ratio: 1;
+
+  /* Layout spacing */
+  --header-height: 10rem;
+  --header-offset: 2.5rem;
+  --section-padding: 3.125rem;
+  --paragraph-gap: 1.5rem;
+  --caption-gap: 0.75rem;
+  --media-gap: 1rem;
+  --footer-padding: calc(5rem + var(--section-padding));
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --body-ratio: 0.9;
+  }
 }
