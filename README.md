@@ -23,7 +23,7 @@ The footer shows `Build: <hash>`, the first 7 characters of the commit the site 
 
 ## Styles
 
-`src/styles/index.css` is the single stylesheet entry. It loads the Geist font from the `geist` package, then `fonts.css` for fallback fonts sized to match Geist, `tokens.css` for design tokens, including the `vi` color tokens, `reset.css` for the `@layer reset` defaults, `base.css` for site-wide defaults such as the page background and text color, `typography.css` for type on the page and in Markdoc output, and `layout.css` for the page layout of the header, main content and footer. `layout.css` still owns columns and block spacing.
+`src/styles/index.css` is the single stylesheet entry. It loads the Geist font from the `geist` package, then `fonts.css` for fallback fonts sized to match Geist, `tokens.css` for design tokens, including the `vi` color tokens, `reset.css` for the `@layer reset` defaults, `base.css` for site-wide defaults such as the page background and text color, `typography.css` for type on the page and in Markdoc output, and `layout.css` for the page layout of the header, main content and footer. `layout.css` places page content on the `main`, `wide`, and `full` tracks and still owns block spacing.
 
 To inspect the layout, add the `data-debug-layout` attribute to the `<html>` element. You can toggle it from the browser console with `document.documentElement.toggleAttribute('data-debug-layout')`. The outlines do not change the size or position of any element.
 

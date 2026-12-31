@@ -5,8 +5,6 @@
   --page-width: 43.25rem;
   --page-gutter: 1rem;
   --band-width: 75rem;
-  --wide-width: 100rem;
-  --body-ratio: 1;
 
   /* Layout spacing */
   --header-height: 10rem;
@@ -51,10 +49,4 @@
   --vi-muted: #979797;
   --vi-accent: #ff5b40;
   --vi-bg-subtle: #f5f4f2;
-}
-
-@media (min-width: 48rem) {
-  :root {
-    --body-ratio: 0.9;
-  }
 }

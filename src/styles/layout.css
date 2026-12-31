@@ -40,7 +40,6 @@ body {
 }
 
 #root > footer > * {
-  max-inline-size: calc(var(--body-ratio) * 100%);
   margin: 0;
 }
 
@@ -49,19 +48,72 @@ main {
   flex: 1 0 auto;
 }
 
+/* Five-track section grid. Named lines place children on main, wide, or full. */
 main > article {
-  display: flow-root;
+  --gap: var(--page-gutter);
+  --main: min(var(--page-width), 100% - var(--gap) * 2);
+  --wide: minmax(0, calc((var(--band-width) - var(--page-width)) / 2));
+  --full: minmax(var(--gap), 1fr);
+  display: grid;
+  grid-template-columns:
+    [full-start] var(--full)
+    [wide-start] var(--wide)
+    [main-start] var(--main)
+    [main-end] var(--wide)
+    [wide-end] var(--full)
+    [full-end];
   padding-block: var(--section-padding);
 }
 
-/* Text sits in the page column, left-aligned within it. */
-main > article > :not(article),
-main > article > article > * {
-  --column-width: min(100% - 2 * var(--page-gutter), var(--page-width));
-  --column-inset: calc((100% - var(--column-width)) / 2);
+main > article > * {
+  grid-column: main;
+  min-inline-size: 0;
   margin-block: 0;
-  margin-inline-start: var(--column-inset);
-  margin-inline-end: calc(var(--column-inset) + var(--column-width) * (1 - var(--body-ratio)));
+}
+
+main > article > figure,
+main > article > [data-layout='wide'],
+main > article > section[data-layout='band'] {
+  grid-column: wide;
+}
+
+main > article > [data-layout='full'],
+main > article > figure[data-layout='full'] {
+  grid-column: full;
+}
+
+/* Nested projects and breakout sections inherit the page tracks. */
+main > article > article,
+main > article > section:is([data-layout='wide'], [data-layout='full']) {
+  grid-column: full;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+main > article > article > *,
+main > article > section:is([data-layout='wide'], [data-layout='full'], [data-layout='band']) > * {
+  grid-column: main;
+  min-inline-size: 0;
+  margin-block: 0;
+}
+
+main > article > article > :is(figure, [data-layout='wide']),
+main > article > section:is([data-layout='wide'], [data-layout='full']) > :is(figure, [data-layout='wide']) {
+  grid-column: wide;
+}
+
+main > article > article > [data-layout='full'],
+main > article > article > figure[data-layout='full'],
+main > article > section:is([data-layout='wide'], [data-layout='full']) > [data-layout='full'],
+main > article > section:is([data-layout='wide'], [data-layout='full']) > figure[data-layout='full'] {
+  grid-column: full;
+}
+
+/* A wide or band section occupies the wide tracks and keeps the page lines. */
+main > article > section:is([data-layout='wide'], [data-layout='band']) {
+  grid-column: wide;
+  display: grid;
+  grid-template-columns: subgrid;
 }
 
 main pre {
@@ -89,17 +141,6 @@ figure {
   margin: 0;
 }
 
-main > article > figure,
-main > article > article > figure,
-main > article > section[data-layout='band'] {
-  margin-inline: max(0px, (100% - var(--band-width)) / 2);
-}
-
-main > article > figure:is([data-layout='wide'], [data-layout='feature']),
-main > article > article > figure:is([data-layout='wide'], [data-layout='feature']) {
-  margin-inline: max(0px, (100% - var(--wide-width)) / 2);
-}
-
 main img {
   max-inline-size: 100%;
   block-size: auto;
@@ -123,8 +164,11 @@ figure > iframe {
 }
 
 figcaption {
-  padding-inline: var(--page-gutter);
   text-align: center;
+}
+
+figure[data-layout='full'] figcaption {
+  padding-inline: var(--page-gutter);
 }
 
 /* Media grids */
@@ -142,16 +186,15 @@ figure > div > :is(img, video) {
 
 /* Band: a wide panel whose content lines up with the page column. */
 section[data-layout='band'] {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 2rem;
+  display: grid;
+  grid-template-columns: subgrid;
+  justify-items: stretch;
+  align-content: center;
+  column-gap: 0;
+  row-gap: 2rem;
   box-sizing: border-box;
   min-block-size: 22.5rem;
   padding-block: var(--section-padding);
-  padding-inline: calc(
-    max(var(--page-gutter), (100% - var(--page-width)) / 2) - max(0px, (100% - var(--band-width)) / 2)
-  );
   background-color: var(--vi-bg-subtle);
 }
 
@@ -184,15 +227,6 @@ section[data-layout='band'] > * {
     aspect-ratio: auto;
     contain: size;
     block-size: 100%;
-  }
-
-  section[data-layout='band'] {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    align-items: center;
-    align-content: center;
-    gap: 2rem var(--section-padding);
   }
 }
 
