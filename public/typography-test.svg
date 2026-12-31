@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Temporary test graphic of a workbench">
+  <rect width="1200" height="675" fill="#d9d3c7"/>
+  <rect x="80" y="390" width="1040" height="36" fill="#8a8175"/>
+  <rect x="140" y="426" width="28" height="170" fill="#6f675c"/>
+  <rect x="1032" y="426" width="28" height="170" fill="#6f675c"/>
+  <rect x="220" y="250" width="180" height="140" fill="#c45c26"/>
+  <rect x="460" y="210" width="90" height="180" fill="#3d4f5f"/>
+  <rect x="620" y="280" width="240" height="110" fill="#2f6f4e"/>
+  <circle cx="980" cy="300" r="70" fill="#c9a227"/>
+</svg>
