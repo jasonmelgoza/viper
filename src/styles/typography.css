@@ -1,0 +1,114 @@
+/* Type for the page shell and for Markdoc output.
+   Block spacing between article children stays in layout.css. */
+body {
+  font-size: var(--font-size);
+  font-weight: var(--font-weight);
+  line-height: var(--line-height);
+}
+
+:is(h1, h2, h3, h4, h5, h6) {
+  font-weight: var(--font-weight-strong);
+}
+
+h1 {
+  font-size: var(--heading-1-size);
+  line-height: var(--heading-1-line-height);
+}
+
+h2 {
+  font-size: var(--heading-2-size);
+  line-height: var(--heading-2-line-height);
+}
+
+h3 {
+  font-size: var(--heading-3-size);
+  line-height: var(--heading-3-line-height);
+}
+
+:is(h4, h5, h6) {
+  font-size: var(--heading-small-size);
+  line-height: var(--heading-small-line-height);
+}
+
+strong {
+  font-weight: var(--font-weight-strong);
+}
+
+/* Lists. The header row keeps the reset and layout rules. */
+main :is(ul, ol) {
+  padding-inline-start: var(--list-indent);
+}
+
+main ul {
+  list-style-type: disc;
+}
+
+main ol {
+  list-style-type: decimal;
+}
+
+main ul ul {
+  list-style-type: circle;
+}
+
+main ul ul ul {
+  list-style-type: square;
+}
+
+main li + li {
+  margin-block-start: var(--list-gap);
+}
+
+main li > :is(ul, ol) {
+  margin-block-start: var(--list-gap);
+}
+
+main :is(li, blockquote) > * + * {
+  margin-block-start: var(--paragraph-gap);
+}
+
+blockquote {
+  padding-inline-start: var(--quote-indent);
+  border-inline-start: 1px solid currentColor;
+}
+
+:is(code, pre) {
+  font-family: var(--font-mono);
+}
+
+code {
+  font-size: var(--code-size);
+}
+
+pre {
+  font-size: var(--pre-size);
+  padding: var(--paragraph-gap);
+  white-space: pre;
+}
+
+hr {
+  border: 0;
+  border-block-start: 1px solid;
+  color: inherit;
+}
+
+main table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+:is(th, td) {
+  padding: var(--table-cell-padding);
+  border-block-end: 1px solid currentColor;
+  text-align: start;
+  vertical-align: top;
+}
+
+th {
+  font-weight: var(--font-weight-strong);
+}
+
+figcaption {
+  font-size: var(--caption-size);
+}
