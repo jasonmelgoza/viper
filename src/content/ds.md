@@ -1,6 +1,6 @@
-# Temporary typography test
+# Design system
 
-This page is temporary mock content for previewing Viper's typography styles. It is not part of the portfolio. Remove the route, this file, and `public/typography-test.svg` before merging.
+This page collects the HTML elements Viper's styles need to handle: headings, running text, lists, quotes, code, rules, tables, and an image. It stays in the site so later type and layout changes can be checked in one place.
 
 A small shop keeps a binder of notes beside the bench: how a piece was built, which tools stayed out, and what to try the next time the same joint shows up. The notes below are written the same way. They use **strong labels**, *quiet asides*, and the occasional `inline term` so a long page can be read without opening a second document.
 
@@ -22,7 +22,7 @@ export const pages = [
 A second fence holds one long line, so a code block that is wider than the column can be checked:
 
 ```txt
-temporary-typography-test-line: a single unwrapped code line that should scroll inside the column instead of widening the page
+design-system-line: a single unwrapped code line that should scroll inside the column instead of widening the page
 ```
 
 The rest of this page walks through the same kinds of blocks a project write-up would use.
@@ -124,7 +124,7 @@ The table records a few tools from the last session. A second table is wider tha
 
 | Identifier | Source file | Selector that must stay unique on a narrow screen | Notes for the next pass |
 | --- | --- | --- | --- |
-| `typography-test-table` | `src/content/typography-test.md` | `main table` with a long unbreakable token such as `VeryLongUnbrokenTableCellTokenForHorizontalScrollCheck` | Temporary row |
+| `design-system-table` | `src/content/ds.md` | `main table` with a long unbreakable token such as `VeryLongUnbrokenTableCellTokenForHorizontalScrollCheck` | Sample row |
 
 ### A heading that contains `code`
 
@@ -154,7 +154,7 @@ Stacked headings of nearby sizes are easy to miss. This pair is here so the gap 
 
 Markdoc turns a Markdown image into an `img` inside a paragraph. It does not emit `figure` or `figcaption` unless a custom tag is added, so this page uses the image the site can already render.
 
-![Temporary test graphic of a workbench with a few colored blocks](/typography-test.svg)
+![Workbench with a few colored blocks](/ds.svg)
 
 The caption-like sentence under the image is ordinary paragraph text, because a real figure caption is not available in the current Markdoc setup.
 
@@ -181,4 +181,4 @@ A quote can also hold more than one paragraph. The first states the rule. The se
 >
 > If the room is cold, wait longer. A joint that feels firm can still creep when the clamps come off.
 
-The page ends with a normal paragraph so the last block is running text. These notes stay temporary: they exist to exercise headings, lists, quotes, code, rules, tables, links, and an image against the typography stylesheet.
+The page ends with a normal paragraph so the last block is running text. These notes exercise headings, lists, quotes, code, rules, tables, links, and an image against the typography stylesheet.
