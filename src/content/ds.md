@@ -1,6 +1,28 @@
 # Design system
 
-This page collects the HTML elements Viper's styles need to handle: headings, running text, lists, quotes, code, rules, tables, and an image. It stays in the site so later type and layout changes can be checked in one place.
+This page collects the HTML elements Viper's styles need to handle: headings, running text, lists, quotes, code, rules, tables, an image, and the color tokens. It stays in the site so later type, color, and layout changes can be checked in one place.
+
+## Color
+
+The palette is five tokens. `--vi-bg` is the page, `--vi-text` is the ink, `--vi-muted` is secondary text, `--vi-accent` is the focus ring, and `--vi-bg-subtle` is the warm second ground.
+
+{% swatch token="bg" /%} `--vi-bg`
+
+{% swatch token="text" /%} `--vi-text`
+
+{% swatch token="muted" /%} `--vi-muted`
+
+{% swatch token="accent" /%} `--vi-accent`
+
+{% swatch token="subtle" /%} `--vi-bg-subtle`
+
+{% muted %}
+This sentence is secondary text in `--vi-muted`.
+{% /muted %}
+
+{% panel %}
+This panel sits on `--vi-bg-subtle`. Body text here stays `--vi-text`.
+{% /panel %}
 
 A small shop keeps a binder of notes beside the bench: how a piece was built, which tools stayed out, and what to try the next time the same joint shows up. The notes below are written the same way. They use **strong labels**, *quiet asides*, and the occasional `inline term` so a long page can be read without opening a second document.
 
@@ -181,4 +203,4 @@ A quote can also hold more than one paragraph. The first states the rule. The se
 >
 > If the room is cold, wait longer. A joint that feels firm can still creep when the clamps come off.
 
-The page ends with a normal paragraph so the last block is running text. These notes exercise headings, lists, quotes, code, rules, tables, links, and an image against the typography stylesheet.
+The page ends with a normal paragraph so the last block is running text. These notes exercise headings, lists, quotes, code, rules, tables, links, an image, and the color samples.

@@ -36,6 +36,7 @@ body {
   flex-direction: column;
   gap: var(--paragraph-gap);
   padding-block: var(--footer-padding);
+  color: var(--vi-muted);
 }
 
 #root > footer > * {
@@ -151,6 +152,7 @@ section[data-layout='band'] {
   padding-inline: calc(
     max(var(--page-gutter), (100% - var(--page-width)) / 2) - max(0px, (100% - var(--band-width)) / 2)
   );
+  background-color: var(--vi-bg-subtle);
 }
 
 section[data-layout='band'] > * {
