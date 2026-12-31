@@ -13,21 +13,25 @@ body {
 h1 {
   font-size: var(--heading-1-size);
   line-height: var(--heading-1-line-height);
+  letter-spacing: var(--heading-1-letter-spacing);
 }
 
 h2 {
   font-size: var(--heading-2-size);
   line-height: var(--heading-2-line-height);
+  letter-spacing: var(--heading-2-letter-spacing);
 }
 
 h3 {
   font-size: var(--heading-3-size);
   line-height: var(--heading-3-line-height);
+  letter-spacing: var(--heading-3-letter-spacing);
 }
 
 :is(h4, h5, h6) {
   font-size: var(--heading-small-size);
   line-height: var(--heading-small-line-height);
+  letter-spacing: var(--heading-small-letter-spacing);
 }
 
 strong {
@@ -74,6 +78,7 @@ blockquote {
 
 :is(code, pre) {
   font-family: var(--font-mono);
+  letter-spacing: normal;
 }
 
 code {
