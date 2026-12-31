@@ -44,6 +44,13 @@
   --list-gap: 0.5rem;
   --quote-indent: 1rem;
   --table-cell-padding: 0.5rem;
+
+  /* Color */
+  --vi-bg: #fff;
+  --vi-text: #333;
+  --vi-muted: #979797;
+  --vi-accent: #ff5b40;
+  --vi-bg-subtle: #f5f4f2;
 }
 
 @media (min-width: 48rem) {

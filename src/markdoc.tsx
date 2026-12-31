@@ -1,6 +1,9 @@
 import * as React from 'react'
 import Markdoc, { type Config } from '@markdoc/markdoc'
+import { Muted } from './components/Muted'
+import { Panel } from './components/Panel'
 import { Project } from './components/Project'
+import { Swatch } from './components/Swatch'
 
 const config: Config = {
   tags: {
@@ -11,10 +14,23 @@ const config: Config = {
         href: { type: String },
       },
     },
+    muted: {
+      render: 'Muted',
+    },
+    swatch: {
+      render: 'Swatch',
+      selfClosing: true,
+      attributes: {
+        token: { type: String, required: true },
+      },
+    },
+    panel: {
+      render: 'Panel',
+    },
   },
 }
 
-const components = { Project }
+const components = { Muted, Panel, Project, Swatch }
 
 export function MarkdocPage({ title, source }: { title: string; source: string }) {
   const ast = Markdoc.parse(source)

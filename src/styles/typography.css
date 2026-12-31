@@ -73,22 +73,31 @@ main :is(li, blockquote) > * + * {
 
 blockquote {
   padding-inline-start: var(--quote-indent);
-  border-inline-start: 1px solid currentColor;
+  border-inline-start: 1px solid var(--vi-muted);
+  color: var(--vi-text);
 }
 
 :is(code, pre) {
   font-family: var(--font-mono);
   letter-spacing: normal;
+  color: var(--vi-text);
+  background-color: var(--vi-bg-subtle);
 }
 
 code {
   font-size: var(--code-size);
+  padding: 0.1em 0.3em;
 }
 
 pre {
   font-size: var(--pre-size);
   padding: var(--paragraph-gap);
   white-space: pre;
+}
+
+pre code {
+  padding: 0;
+  background-color: transparent;
 }
 
 hr {
@@ -105,7 +114,7 @@ main table {
 
 :is(th, td) {
   padding: var(--table-cell-padding);
-  border-block-end: 1px solid currentColor;
+  border-block-end: 1px solid var(--vi-text);
   text-align: start;
   vertical-align: top;
 }
@@ -116,4 +125,40 @@ th {
 
 figcaption {
   font-size: var(--caption-size);
+  color: var(--vi-muted);
+}
+
+/* Design-system color samples. Markdoc emits these from the /ds tags. */
+[data-tone='muted'] {
+  color: var(--vi-muted);
+}
+
+[data-swatch] {
+  display: inline-block;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  vertical-align: middle;
+  background-color: var(--vi-bg);
+  box-shadow: inset 0 0 0 1px var(--vi-text);
+}
+
+[data-swatch='text'] {
+  background-color: var(--vi-text);
+}
+
+[data-swatch='muted'] {
+  background-color: var(--vi-muted);
+}
+
+[data-swatch='accent'] {
+  background-color: var(--vi-accent);
+}
+
+[data-swatch='subtle'] {
+  background-color: var(--vi-bg-subtle);
+}
+
+[data-ground='subtle'] {
+  padding: var(--paragraph-gap);
+  background-color: var(--vi-bg-subtle);
 }
