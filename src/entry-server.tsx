@@ -10,7 +10,7 @@ export function render(url: string) {
       <App />
     </StaticRouter>,
   )
-  const title = html.match(/^<title>.*?<\/title>/)?.[0]
+  const title = html.match(/<title>.*?<\/title>/)?.[0]
   if (!title) throw new Error(`No <title> rendered for ${url}`)
-  return { title, body: html.slice(title.length) }
+  return { title, body: html.replace(title, '') }
 }
