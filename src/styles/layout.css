@@ -68,7 +68,7 @@ main pre {
 }
 
 /* Vertical rhythm */
-main > article > * + *,
+main > article > :not(article) + *,
 main > article > article > * + * {
   margin-block-start: var(--paragraph-gap);
 }
