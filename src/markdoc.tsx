@@ -1,5 +1,6 @@
 import * as React from 'react'
 import Markdoc, { type Config } from '@markdoc/markdoc'
+import { Layout } from './components/Layout'
 import { Muted } from './components/Muted'
 import { Panel } from './components/Panel'
 import { Project } from './components/Project'
@@ -27,10 +28,16 @@ const config: Config = {
     panel: {
       render: 'Panel',
     },
+    layout: {
+      render: 'Layout',
+      attributes: {
+        placement: { type: String, default: 'main' },
+      },
+    },
   },
 }
 
-const components = { Muted, Panel, Project, Swatch }
+const components = { Layout, Muted, Panel, Project, Swatch }
 
 export function MarkdocPage({ title, source }: { title: string; source: string }) {
   const ast = Markdoc.parse(source)

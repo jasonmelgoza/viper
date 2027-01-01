@@ -1,6 +1,22 @@
 # Design system
 
-This page collects the HTML elements Viper's styles need to handle: headings, running text, lists, quotes, code, rules, tables, an image, and the color tokens. It stays in the site so later type, color, and layout changes can be checked in one place.
+This page collects the HTML elements Viper's styles need to handle: headings, running text, lists, quotes, code, rules, tables, an image, the color tokens, and the page grid. It stays in the site so later type, color, and layout changes can be checked in one place.
+
+## Layout
+
+The page grid has three placements. `main` is the reading column, `wide` is the band, and `full` reaches the viewport edges. Unmarked blocks sit on `main`.
+
+{% layout %}
+This sample sits on `main`.
+{% /layout %}
+
+{% layout placement="wide" %}
+This sample sits on `wide`.
+{% /layout %}
+
+{% layout placement="full" %}
+This sample sits on `full`.
+{% /layout %}
 
 ## Color
 
@@ -203,4 +219,4 @@ A quote can also hold more than one paragraph. The first states the rule. The se
 >
 > If the room is cold, wait longer. A joint that feels firm can still creep when the clamps come off.
 
-The page ends with a normal paragraph so the last block is running text. These notes exercise headings, lists, quotes, code, rules, tables, links, an image, and the color samples.
+The page ends with a normal paragraph so the last block is running text. These notes exercise headings, lists, quotes, code, rules, tables, links, an image, the color samples, and the page grid.
