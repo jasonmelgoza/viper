@@ -110,11 +110,26 @@ main table {
   display: block;
   overflow-x: auto;
   border-collapse: collapse;
+  border: 0;
+}
+
+/* No outer box, column rules, or top rules. Row dividers sit on tr. */
+:is(caption, thead, tbody, tfoot, th, td) {
+  border: 0;
+}
+
+table tr {
+  border: 0;
+  border-block-end: 1px solid var(--vi-muted);
+}
+
+table > tr:last-child,
+table > :is(thead, tbody, tfoot):last-child > tr:last-child {
+  border-block-end: 0;
 }
 
 :is(th, td) {
   padding: var(--table-cell-padding);
-  border-block-end: 1px solid var(--vi-muted);
   text-align: start;
   vertical-align: top;
 }
