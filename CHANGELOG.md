@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.4.0](https://github.com/jasonmelgoza/viper/compare/v0.3.0...v0.4.0) (2027-01-02)
+
+
+### Features
+
+* add a section grid for page layout ([d83ff4e](https://github.com/jasonmelgoza/viper/commit/d83ff4edec8150081a328e9c38eb6ba96f9fa921))
+* add design system page ([#16](https://github.com/jasonmelgoza/viper/issues/16)) ([83bd56d](https://github.com/jasonmelgoza/viper/commit/83bd56def401d8b9d4e57f45453f4b44a50c37cf))
+* add typography stylesheet ([#15](https://github.com/jasonmelgoza/viper/issues/15)) ([e09d169](https://github.com/jasonmelgoza/viper/commit/e09d169275217c06d2755af7e65ee6df6d80f38f))
+* add vi color tokens and apply the palette ([#20](https://github.com/jasonmelgoza/viper/issues/20)) ([997bfc8](https://github.com/jasonmelgoza/viper/commit/997bfc80f601c846a105f273257b20437d89e948))
+* apply muted color to rules and table lines ([#22](https://github.com/jasonmelgoza/viper/issues/22)) ([6778526](https://github.com/jasonmelgoza/viper/commit/6778526938a217248c0f77d9fc1b84201ac4fa50))
+* tighten heading letter spacing ([3a0e60f](https://github.com/jasonmelgoza/viper/commit/3a0e60fb737ceb88354d4b1b401d1a57e57fe3f4))
+* use accent color for links ([#24](https://github.com/jasonmelgoza/viper/issues/24)) ([f538dc4](https://github.com/jasonmelgoza/viper/commit/f538dc436c394216374d7fadaee106516aea76e1))
+* use muted row dividers on tables ([#23](https://github.com/jasonmelgoza/viper/issues/23)) ([8fe6aba](https://github.com/jasonmelgoza/viper/commit/8fe6aba767795b9235daf60ca26c510b191fe190))
+
 ## [0.3.0](https://github.com/jasonmelgoza/viper/compare/v0.2.0...v0.3.0) (2026-12-30)
 
 
