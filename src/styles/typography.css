@@ -102,7 +102,7 @@ pre code {
 
 hr {
   border: 0;
-  border-block-start: 1px solid;
+  border-block-start: 1px solid var(--vi-muted);
   color: inherit;
 }
 
@@ -114,7 +114,7 @@ main table {
 
 :is(th, td) {
   padding: var(--table-cell-padding);
-  border-block-end: 1px solid var(--vi-text);
+  border-block-end: 1px solid var(--vi-muted);
   text-align: start;
   vertical-align: top;
 }
