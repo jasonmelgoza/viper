@@ -14,7 +14,7 @@ body {
 }
 
 a:any-link {
-  color: inherit;
+  color: var(--vi-accent);
 }
 
 :focus-visible {
